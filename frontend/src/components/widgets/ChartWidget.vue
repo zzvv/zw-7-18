@@ -1,9 +1,9 @@
 <template>
-  <v-chart ref="chartRef" class="chart-widget" :option="option" autoresize @click="onChartClick" />
+  <v-chart ref="chartRef" class="chart-widget" :option="option" autoresize />
 </template>
 
 <script setup>
-import { computed, ref, onMounted, watch } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { use } from 'echarts/core'
 import { CanvasRenderer } from 'echarts/renderers'
 import { LineChart, BarChart, PieChart } from 'echarts/charts'
