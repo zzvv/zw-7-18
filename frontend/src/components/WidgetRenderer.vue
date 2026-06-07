@@ -5,7 +5,7 @@
     :style="wrapStyle"
     @mousedown.stop="onMouseDown"
   >
-    <component :is="widgetComponent" v-bind="widget.props" />
+    <component :is="widgetComponent" v-bind="buildWidgetProps(props.widget)" />
     <template v-if="selected">
       <div class="resize-handle n" @mousedown.stop="onResize($event, 'n')" />
       <div class="resize-handle s" @mousedown.stop="onResize($event, 's')" />
@@ -55,6 +55,14 @@ const wrapStyle = computed(() => ({
   zIndex: props.widget.zIndex,
   transform: `rotate(${props.widget.rotate}deg)`
 }))
+
+function buildWidgetProps(w) {
+  const p = { ...(w.props || {}) }
+  if (w.type && w.type.startsWith('chart-')) {
+    p.interactive = false
+  }
+  return p
+}
 
 function onMouseDown(e) {
   emit('select', e.ctrlKey || e.metaKey)

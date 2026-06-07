@@ -39,6 +39,9 @@
         <el-tab-pane label="数据" name="data">
           <component :is="dataPanel" :widget="widget" @update="updateProps" />
         </el-tab-pane>
+        <el-tab-pane label="交互" name="interaction" v-if="interactionPanel">
+          <component :is="interactionPanel" :widget="widget" @update="updateProps" />
+        </el-tab-pane>
       </el-tabs>
     </template>
   </div>
@@ -57,6 +60,7 @@ import RectStyle from './panels/RectStyle.vue'
 import NumberStyle from './panels/NumberStyle.vue'
 import NumberData from './panels/NumberData.vue'
 import ClockStyle from './panels/ClockStyle.vue'
+import InteractionPanel from './panels/InteractionPanel.vue'
 
 const store = useEditorStore()
 const activeTab = ref('base')
@@ -88,6 +92,11 @@ const dataPanel = computed(() => {
     number: NumberData
   }
   return map[widget.value?.type] || null
+})
+
+const interactionPanel = computed(() => {
+  const types = ['chart-line', 'chart-bar', 'chart-pie']
+  return types.includes(widget.value?.type) ? InteractionPanel : null
 })
 
 function update(patch) {
